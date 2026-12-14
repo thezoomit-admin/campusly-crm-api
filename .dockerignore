@@ -2,6 +2,7 @@
 node_modules
 dist
 generated
+pnpm-lock.yaml
 
 # Env & secrets — never baked into the image; injected at runtime via compose env_file
 .env

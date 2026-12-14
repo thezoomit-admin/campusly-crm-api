@@ -2,6 +2,7 @@ node_modules
 dist
 generated
 uploads
+pnpm-lock.yaml
 
 .env
 .env.*
