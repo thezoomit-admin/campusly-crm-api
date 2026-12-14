@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.0.0",
   "main": "dist/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@10.8.2",
   "scripts": {
     "dev": "cross-env NODE_ENV=development ts-node-dev --respawn --transpile-only src/server.ts",
     "prod": "cross-env NODE_ENV=production node ./dist/server.js",

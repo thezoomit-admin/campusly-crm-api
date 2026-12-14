@@ -18,8 +18,8 @@ RUN apt-get update \
 
 # Install ALL dependencies — typescript and prisma are devDependencies needed for the build.
 # Do NOT prune afterwards: the prisma CLI / ts-node are used for `npm run push` and `npm run seed`.
-COPY package*.json ./
-RUN npm ci
+COPY package*.json .npmrc ./
+RUN npm ci --include=dev --fetch-retries=5 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000
 
 # App source
 COPY . .

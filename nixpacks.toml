@@ -1,0 +1,24 @@
+# Dokploy defaults to Nixpacks. Keep the generated plan, but pin Node 20,
+# install with npm ci, and retry transient registry drops (ECONNRESET).
+providers = ["node"]
+
+[variables]
+NIXPACKS_NODE_VERSION = "20"
+NPM_CONFIG_PRODUCTION = "false"
+NPM_CONFIG_FETCH_RETRIES = "5"
+NPM_CONFIG_FETCH_RETRY_MINTIMEOUT = "20000"
+NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT = "120000"
+
+[phases.setup]
+nixPkgs = ["nodejs_20", "openssl", "python3", "gcc", "gnumake"]
+
+[phases.install]
+cmds = [
+  "npm ci --include=dev --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000",
+]
+
+[phases.build]
+cmds = ["npm run generate", "npm run build"]
+
+[start]
+cmd = "node dist/server.js"
