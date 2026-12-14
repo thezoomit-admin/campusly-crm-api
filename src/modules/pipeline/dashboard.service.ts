@@ -114,9 +114,11 @@ function utcDayKey(date: Date) {
   return date.toISOString().slice(0, 10);
 }
 
-/** CEO sees company-wide dashboard figures. Every other role sees only their own records. */
+/** CEO and the system administrator see company-wide dashboard figures. Every other role sees only their own records. */
 function dashboardOwnerId(auth: AuthContext) {
-  return auth.role.key === "ceo" ? null : auth.user.id;
+  return auth.role.key === "ceo" || auth.role.key === "admin"
+    ? null
+    : auth.user.id;
 }
 
 function leadWhere(
